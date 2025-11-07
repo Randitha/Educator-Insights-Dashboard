@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educator Insights Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo-box">
+                    <img src="/static/Logo.svg" alt="EduMentor Logo">
+                </div>
+                <div class="edumentor-text">EduMentor 360</div>
+            </div>
+            <div class="header-content">
+                <h1>Educator Insights Dashboard</h1>
+                <p class="subtitle">AI-Powered Analysis of Teaching Performance</p>
+            </div>
+        </header>
+
+        <!-- Controls -->
+        <div class="controls-section">
+            <div class="control-group">
+                <label for="educator-select">
+                    <span class="label-icon">👨‍🏫</span>
+                    Select Educator:
+                </label>
+                <select id="educator-select" class="educator-dropdown">
+                    <option value="">All Educators (Overview)</option>
+                </select>
+            </div>
+            
+            <button id="refresh-btn" class="refresh-btn">
+                <span class="btn-icon">🔄</span>
+                Refresh Insights
+            </button>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Generating AI insights...</p>
+        </div>
+
+        <!-- Stats Summary -->
+        <div id="stats-summary" class="stats-grid" style="display: none;">
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="total-lectures">-</div>
+                    <div class="stat-label">Total Lectures</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="total-educators">-</div>
+                    <div class="stat-label">Educators</div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Insights Display -->
+        <div id="insights-container" class="insights-container">
+            <div class="welcome-message">
+                <div class="welcome-icon">🎓</div>
+                <h2>Welcome to the Educator Insights Dashboard</h2>
+                <p>Select an educator or view overview insights for all educators</p>
+                <button class="primary-btn" onclick="loadInsights()">
+                    Generate Insights
+                </button>
+            </div>
+        </div>
+
+        <!-- Error Display -->
+        <div id="error-container" class="error-container" style="display: none;">
+            <div class="error-icon">⚠️</div>
+            <h3>Error Loading Insights</h3>
+            <p id="error-message"></p>
+            <button class="retry-btn" onclick="loadInsights()">Try Again</button>
+        </div>
+    </div>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
